@@ -79,6 +79,10 @@ An Enum representing all possible error types. The higher the value the more cri
 
 ## Action system
 
+### Files
+- lib/libjapml/action.h
+- lib/libjapml/action.c
+
 ### Overview
 
 Front end communicates with the backend by sending actions. Actions are structures representing package management functionality that the back end can perform when being asked to. An action contains a reference to the packages the back end will operate on, the type of action (install, remove, remove_recursive) and the status (initialized, approved, denied, committed). Actions are not passed between functions but are referenced by the handle.
