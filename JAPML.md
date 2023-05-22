@@ -1,6 +1,8 @@
 # Overview
 When writing JAPM I was heavily inspired on pacman (Arch Linux’s package manager). Pacman has a library for backend functions named alpm while pacman is a front-end calling back end functions. JAPM is built in a similar way. JAPM is the fronted while JAPML (standing for Just-Another-Package-Management-Library) is the backend that performs all the important functions.
 
+This documentation does not contain all functions or structures of JAPML but rather the ones that should be used and called by the front end.
+
 # Systems (in order of usual execution)
 
 ##  Input parsing
@@ -75,5 +77,26 @@ An Enum representing all possible error types. The higher the value the more cri
 **Functions**
 - japml_throw_error(japml_handle_t, japml_error_t, char*): throws error
 
+## Action system
 
+### Overview
 
+Front end communicates with the backend by sending actions. Actions are structures representing package management functionality that the back end can perform when being asked to. An action contains a reference to the packages the back end will operate on, the type of action (install, remove, remove_recursive) and the status (initialized, approved, denied, committed). Actions are not passed between functions but are referenced by the handle.
+
+- An action needs to be created passing the targets and the type of action.
+- Then it needs to be verified. This process involves checking for dependency break, adding dependencies to the target list if a package requires so and asking the user for agreement. 
+- Finally to realize an action you need to “commit” it. In this process the backend will perform what the front end has asked for.
+
+If the process goes normally and all states of the action are passed successfully, JAPML fully frees the allocated memory removing the need of the front end to do so.
+
+**Stucts**
+- japml_action_t
+
+**Enums**
+- japml_action_type_t
+- japml_action_status_t
+
+**Functions**
+- japml_action_create(japml_handle_t, japml_list_t, japml_action_type_t)
+- japml_action_check(japml_handle_t)
+- japml_action_commit(japml_handle_t)
